@@ -30,6 +30,14 @@ hunting through config files.
 Add the folder in Settings → Extensions, or use the install link below. The approval dialog names
 the local service and the OpenCode plugin; both are part of the same package.
 
+From this repository (clones it, builds nothing — the bundles are committed):
+
+```
+openchamber://extensions/install?url=https%3A%2F%2Fgithub.com%2Ferropix%2Fopenchamber-mcp-console
+```
+
+From a checkout on disk:
+
 ```
 openchamber://extensions/install?path=C%3A%5CProjects%5Copenchamber-mcp-console
 ```

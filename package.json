@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "description": "MCP Console for OpenChamber: servers, tools, favorites, and what the agent called",
+  "repository": "github:erropix/openchamber-mcp-console",
   "openchamber": {
     "apiVersion": 1,
     "engines": { "openchamber": ">=2.8.0" },
