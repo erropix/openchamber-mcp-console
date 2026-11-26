@@ -84,4 +84,9 @@ OpenChamber extension in this folder. Read `README.md` first.
   can serve the same directory; the service merges them.
 - The extension cannot open Settings → MCP (`openSurface` only reaches host panel surfaces and
   `openUrl` accepts http(s)). The pencil edits the server entry in place instead.
+- `openchamber://extensions/install` takes `path=` (a folder or a `.zip`) or `url=` (an https git
+  URL, `#ref` allowed, or a `.zip`). The host copies the package into its own guest folder and
+  unwraps a single top directory, so the repo root must hold `package.json` with the `openchamber`
+  key and the committed bundles; an install from git builds nothing. The published repo is
+  github.com/erropix/openchamber-mcp-console (public, tag `v0.4.0`).
 - Every page/script must be bundled and `bunx openchamber-guest-check` must pass before handover.
