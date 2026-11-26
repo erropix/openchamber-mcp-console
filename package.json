@@ -1,0 +1,41 @@
+{
+  "name": "openchamber-mcp-console",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "description": "MCP Console for OpenChamber: servers, tools, favorites, and what the agent called",
+  "openchamber": {
+    "apiVersion": 1,
+    "engines": { "openchamber": ">=2.8.0" },
+    "id": "mcp-console",
+    "name": "MCP Console",
+    "icon": "assets/icon.svg",
+    "contributes": {
+      "panel": { "entry": "panel/index.html" },
+      "statusSection": { "entry": "status/index.html", "title": "MCP Calls", "height": 300 },
+      "actions": [
+        { "id": "session-mcp-calls", "label": "MCP calls in this session", "where": "session", "icon": "plug" }
+      ],
+      "service": { "entry": "service/main.js", "runtime": "host" },
+      "opencodePlugin": "plugin"
+    }
+  },
+  "scripts": {
+    "build": "bun run build:plugin && bun run build:service && bun run build:panel && bun run build:status",
+    "build:plugin": "bunx openchamber-guest-bundle --node plugin/index.ts plugin/index.js",
+    "build:service": "bunx openchamber-guest-bundle --node service/main.ts service/main.js",
+    "build:panel": "bunx openchamber-guest-bundle panel/main.ts panel/main.js",
+    "build:status": "bunx openchamber-guest-bundle status/main.ts status/main.js",
+    "check": "bunx openchamber-guest-check"
+  },
+  "dependencies": {
+    "@openchamber/sdk": "2.8.0",
+    "jsonc-parser": "^3.3.1"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  }
+}

@@ -1,0 +1,143 @@
+:root {
+  color-scheme: light dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--oc-fg);
+  font-family: var(--oc-font);
+  font-size: 0.8rem;
+}
+
+.status-root {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 2px 1px;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.top-count {
+  color: var(--oc-muted);
+  font-size: 0.72rem;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--oc-muted);
+  flex: 0 0 auto;
+}
+
+.dot[data-tone='success'] {
+  background: var(--oc-success);
+}
+
+.dot[data-tone='warning'] {
+  background: var(--oc-warning);
+}
+
+.dot[data-tone='error'] {
+  background: var(--oc-error);
+}
+
+.dot[data-tone='muted'] {
+  opacity: 0.55;
+}
+
+.recent {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.recent-row {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: calc(var(--oc-radius, 6px) - 2px);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.7rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.recent-row:hover {
+  background: var(--oc-hover);
+}
+
+.recent-row:focus-visible {
+  outline: 2px solid var(--oc-focus, var(--oc-border));
+  outline-offset: -1px;
+}
+
+.recent-tool {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--oc-mono);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recent-meta {
+  color: var(--oc-muted);
+  font-size: 0.66rem;
+  flex: 0 0 auto;
+}
+
+.note {
+  color: var(--oc-muted);
+  font-size: 0.68rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note.action {
+  cursor: pointer;
+}
+
+.note.action:hover {
+  color: var(--oc-fg);
+}
+
+.note.error {
+  color: var(--oc-error);
+}
+
+.loading {
+  color: var(--oc-muted);
+  font-size: 0.72rem;
+}
